@@ -66,11 +66,22 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 
 # ── CORS Middleware ───────────────────────────────────────
-# SECURITY: Only allow the frontend origin, never "*"
+# SECURITY: Only allow configured frontend origin, Netlify, and localhost
+allowed_origins = []
+if settings.FRONTEND_ORIGIN:
+    if "," in settings.FRONTEND_ORIGIN:
+        allowed_origins = [o.strip() for o in settings.FRONTEND_ORIGIN.split(",") if o.strip()]
+    else:
+        allowed_origins = [settings.FRONTEND_ORIGIN]
+
+# Pre-register common fallbacks to guarantee uptime on Netlify/Local
+for fallback in ["http://localhost:3000", "http://localhost:5173", "https://finhealth-msme.netlify.app"]:
+    if fallback not in allowed_origins:
+        allowed_origins.append(fallback)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.FRONTEND_ORIGIN],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],
