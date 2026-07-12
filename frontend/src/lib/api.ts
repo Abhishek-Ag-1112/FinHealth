@@ -148,7 +148,10 @@ export interface ScoreHistoryResponse {
 
 // ── Axios Instance ────────────────────────────────────────
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+const rawApiUrl = process.env.NEXT_PUBLIC_API_URL || '';
+const API_URL = rawApiUrl
+  ? (rawApiUrl.startsWith('http://') || rawApiUrl.startsWith('https://') ? rawApiUrl : `https://${rawApiUrl}`)
+  : 'http://localhost:8000';
 
 const api: AxiosInstance = axios.create({
   baseURL: API_URL,
