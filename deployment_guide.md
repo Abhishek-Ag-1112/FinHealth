@@ -39,6 +39,7 @@ Railway is ideal for Python applications because it supports persistent backgrou
 3. **Critical - Set Root Directory:**
    * After selecting the repo, click **Configure** before deploying.
    * Under **Root Directory**, set it to `backend`. *(This tells Railway to run pip install and compile packages inside the python subdirectory instead of the git root).*
+   * *Note: The repository is pre-configured with `backend/.python-version` and `backend/runtime.txt` pinned to `3.11.9`. This is required to prevent C++ compilation errors on Railway since newer versions (like Python 3.13) do not have precompiled Linux wheels for `pandas` and `shap`.*
 4. Under the **Variables** tab, click **New Variable** and add:
    ```env
    SUPABASE_URL="your_supabase_project_url"
