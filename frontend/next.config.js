@@ -7,10 +7,12 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
   async rewrites() {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+    const validApiUrl = (apiUrl.startsWith('http://') || apiUrl.startsWith('https://')) ? apiUrl : 'http://localhost:8000';
     return [
       {
         source: '/api/backend/:path*',
-        destination: `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/:path*`,
+        destination: `${validApiUrl}/:path*`,
       },
     ];
   },
