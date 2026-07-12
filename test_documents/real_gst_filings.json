@@ -1,0 +1,41 @@
+{
+  "gstin": "27AAAAA1111A1Z1",
+  "filings": [
+    {
+      "period": "2026-01",
+      "status": "filed",
+      "taxable_value": 1450000.0,
+      "filing_date": "2026-02-10"
+    },
+    {
+      "period": "2026-02",
+      "status": "filed",
+      "taxable_value": 1250000.0,
+      "filing_date": "2026-03-11"
+    },
+    {
+      "period": "2026-03",
+      "status": "filed",
+      "taxable_value": 1600000.0,
+      "filing_date": "2026-04-09"
+    },
+    {
+      "period": "2026-04",
+      "status": "filed",
+      "taxable_value": 1550000.0,
+      "filing_date": "2026-05-12"
+    },
+    {
+      "period": "2026-05",
+      "status": "filed",
+      "taxable_value": 1380000.0,
+      "filing_date": "2026-06-10"
+    },
+    {
+      "period": "2026-06",
+      "status": "late_filed",
+      "taxable_value": 1200000.0,
+      "filing_date": "2026-07-18"
+    }
+  ]
+}

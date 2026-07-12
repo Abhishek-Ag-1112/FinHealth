@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TOTP Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1e293b;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        #code {
+            font-size: 6rem;
+            font-weight: bold;
+            letter-spacing: 0.5rem;
+            color: #3b82f6;
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+        #secret {
+            font-family: monospace;
+            color: #94a3b8;
+            font-size: 1.2rem;
+        }
+        #time {
+            color: #64748b;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <h1>TOTP 6-Digit Code</h1>
+    <div id="secret">Secret: RLFCVLVONNTPVJBUPB532YFJEDEKEHUN</div>
+    <div id="code">------</div>
+    <div id="time">Time remaining: --s</div>
+
+    <script>
+        // Simple base32 decoder
+        function base32tohex(base32) {
+            var base32chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+            var bits = "";
+            var hex = "";
+            for (var i = 0; i < base32.length; i++) {
+                var val = base32chars.indexOf(base32.charAt(i).toUpperCase());
+                if (val === -1) continue;
+                bits += leftpad(val.toString(2), 5, '0');
+            }
+            for (var i = 0; i + 4 <= bits.length; i += 4) {
+                var chunk = bits.substr(i, 4);
+                hex = hex + parseInt(chunk, 2).toString(16);
+            }
+            return hex;
+        }
+
+        function leftpad(str, len, pad) {
+            if (len + 1 >= str.length) {
+                str = Array(len + 1 - str.length).join(pad) + str;
+            }
+            return str;
+        }
+
+        function hex2dec(h) { return parseInt(h, 16); }
+
+        function dec2hex(d) { return (d < 15.5 ? '0' : '') + Math.round(d).toString(16); }
+
+        // HMAC-SHA-1 Implementation in JS (simplified for TOTP)
+        // Since SubtleCrypto is async, let's use SubtleCrypto to generate HMAC-SHA1!
+        async function getTOTP(secret) {
+            try {
+                // Base32 decode to Uint8Array
+                const hex = base32tohex(secret);
+                const bytes = new Uint8Array(hex.match(/.{1,2}/g).map(byte => parseInt(byte, 16)));
+
+                // Calculate time step
+                const epoch = Math.round(new Date().getTime() / 1000.0);
+                const timeStep = Math.floor(epoch / 30);
+                
+                // Pack time step to 8 bytes buffer
+                const timeBuffer = new ArrayBuffer(8);
+                const view = new DataView(timeBuffer);
+                // JS numbers are 64-bit float, we split timeStep into 32-bit parts
+                view.setUint32(4, timeStep, false); // write lower 32-bits (timeStep fits easily)
+
+                // Import key for SubtleCrypto
+                const cryptoKey = await window.crypto.subtle.importKey(
+                    "raw",
+                    bytes,
+                    { name: "HMAC", hash: { name: "SHA-1" } },
+                    false,
+                    ["sign"]
+                );
+
+                // Sign the time step
+                const signature = await window.crypto.subtle.sign(
+                    "HMAC",
+                    cryptoKey,
+                    timeBuffer
+                );
+
+                const h = new Uint8Array(signature);
+                const o = h[19] & 0xf;
+                const v = ((h[o] & 0x7f) << 24) | (h[o+1] << 16) | (h[o+2] << 8) | h[o+3];
+                const code = v % 1000000;
+                
+                return code.toString().padStart(6, '0');
+            } catch (err) {
+                console.error(err);
+                return "ERROR";
+            }
+        }
+
+        const secret = "RLFCVLVONNTPVJBUPB532YFJEDEKEHUN";
+
+        async function updateCode() {
+            const code = await getTOTP(secret);
+            document.getElementById('code').innerText = code;
+            
+            const epoch = Math.round(new Date().getTime() / 1000.0);
+            const remaining = 30 - (epoch % 30);
+            document.getElementById('time').innerText = "Time remaining: " + remaining + "s";
+        }
+
+        updateCode();
+        setInterval(updateCode, 1000);
+    </script>
+</body>
+</html>

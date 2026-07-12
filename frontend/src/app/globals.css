@@ -1,0 +1,406 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0a0f1d;
+  --bg-secondary: #060a13;
+  --bg-card: #131b2e;
+  --border-color: rgba(56, 189, 248, 0.08);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #475569;
+  --input-bg: #0d1527;
+  --input-border: rgba(56, 189, 248, 0.12);
+}
+
+.light-mode {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --bg-card: #ffffff;
+  --border-color: rgba(0, 0, 0, 0.08);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --input-bg: #ffffff;
+  --input-border: rgba(0, 0, 0, 0.12);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+}
+
+@layer components {
+  /* ── Card System ──────────────────────────────── */
+  .card-dark {
+    @apply rounded-3xl;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .card-gradient {
+    @apply rounded-3xl relative overflow-hidden;
+    background: linear-gradient(135deg, #0a0f1d 0%, #131b2e 40%, #003a2b 70%, #006e51 100%);
+    border: 1px solid rgba(0, 110, 81, 0.2);
+  }
+
+  .card-gradient-subtle {
+    @apply rounded-3xl relative overflow-hidden;
+    background: linear-gradient(135deg, #0a0f1d 0%, #131b2e 50%, #002b1f 100%);
+    border: 1px solid rgba(0, 110, 81, 0.1);
+  }
+
+  /* ── Pill Buttons ─────────────────────────────── */
+  .pill {
+    @apply px-4 py-2 rounded-full text-sm font-medium transition-all duration-200;
+    background: transparent;
+    border: 1px solid rgba(248, 250, 252, 0.15);
+    color: #94a3b8;
+  }
+
+  .pill:hover {
+    border-color: rgba(0, 110, 81, 0.4);
+    color: #f8fafc;
+  }
+
+  .pill-active {
+    @apply px-4 py-2 rounded-full text-sm font-medium;
+    background: rgba(0, 110, 81, 0.15);
+    border: 1px solid rgba(0, 110, 81, 0.4);
+    color: #006e51;
+  }
+
+  /* ── Primary Button ───────────────────────────── */
+  .btn-primary {
+    @apply px-6 py-3 rounded-full font-semibold text-white transition-all duration-200;
+    background: linear-gradient(135deg, #006e51, #0ea5e9);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px rgba(0, 110, 81, 0.35);
+  }
+
+  .btn-primary:disabled {
+    @apply opacity-40 cursor-not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn-outline {
+    @apply px-6 py-3 rounded-full font-semibold transition-all duration-200;
+    background: transparent;
+    border: 1px solid rgba(248, 250, 252, 0.15);
+    color: #f8fafc;
+  }
+
+  .btn-outline:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  /* ── Input ────────────────────────────────────── */
+  .input-dark {
+    @apply w-full px-4 py-3.5 rounded-2xl transition-all duration-200;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--text-primary);
+  }
+
+  .input-dark:focus {
+    @apply outline-none;
+    border-color: rgba(45, 212, 191, 0.5);
+    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.1);
+  }
+
+  .input-dark::placeholder {
+    color: rgba(148, 163, 184, 0.4);
+  }
+
+  /* ── Score Colors ─────────────────────────────── */
+  .score-excellent { color: #2dd4bf; }
+  .score-good { color: #2dd4bf; }
+  .score-fair { color: #fbbf24; }
+  .score-poor { color: #f87171; }
+
+  /* ── Risk Badges ──────────────────────────────── */
+  .badge-low-risk {
+    @apply px-3 py-1 rounded-full text-xs font-semibold;
+    background: rgba(45, 212, 191, 0.12);
+    color: #2dd4bf;
+    border: 1px solid rgba(45, 212, 191, 0.25);
+  }
+
+  .badge-medium-risk {
+    @apply px-3 py-1 rounded-full text-xs font-semibold;
+    background: rgba(251, 191, 36, 0.12);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.25);
+  }
+
+  .badge-high-risk {
+    @apply px-3 py-1 rounded-full text-xs font-semibold;
+    background: rgba(248, 113, 113, 0.12);
+    color: #f87171;
+    border: 1px solid rgba(248, 113, 113, 0.25);
+  }
+
+  .badge-very-high-risk {
+    @apply px-3 py-1 rounded-full text-xs font-semibold;
+    background: rgba(248, 113, 113, 0.2);
+    color: #fca5a5;
+    border: 1px solid rgba(248, 113, 113, 0.4);
+  }
+
+  /* ── Score Segment Bar ────────────────────────── */
+  .score-segment-bar {
+    @apply flex gap-1.5 w-full;
+  }
+
+  .score-segment {
+    @apply h-3 rounded-full flex-1 transition-all duration-500;
+  }
+
+  /* ── Progress Bar ─────────────────────────────── */
+  .progress-bar {
+    @apply h-2 rounded-full;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .progress-bar-fill {
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+  }
+
+  /* ── Timeline Check Grid ──────────────────────── */
+  .timeline-cell {
+    @apply w-10 h-10 rounded-xl flex items-center justify-center text-xs font-bold transition-all;
+  }
+
+  .timeline-check {
+    background: rgba(45, 212, 191, 0.15);
+    color: #2dd4bf;
+    border: 1px solid rgba(45, 212, 191, 0.3);
+  }
+
+  .timeline-cross {
+    background: rgba(248, 113, 113, 0.15);
+    color: #f87171;
+    border: 1px solid rgba(248, 113, 113, 0.3);
+  }
+
+  .timeline-pending {
+    background: rgba(255, 255, 255, 0.04);
+    color: #475569;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* ── Donut Ring ───────────────────────────────── */
+  .donut-ring {
+    @apply relative inline-flex items-center justify-center;
+  }
+
+  .donut-ring svg {
+    transform: rotate(-90deg);
+  }
+}
+
+/* ── Scrollbar ──────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ── Recharts ───────────────────────────────────── */
+.recharts-default-tooltip {
+  background: #111111 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 16px !important;
+}
+
+.recharts-tooltip-label {
+  color: #e2e8f0 !important;
+  font-weight: 600;
+}
+
+/* ── Animations ─────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(45, 212, 191, 0.1); }
+  50% { box-shadow: 0 0 40px rgba(45, 212, 191, 0.2); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* ── Print Media Styles for PDF Report ────────── */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .card-dark, .card-gradient, .card-gradient-subtle {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+
+  .progress-bar {
+    background: #f1f5f9 !important;
+  }
+
+  /* Force chart text colors to black */
+  .recharts-text {
+    fill: #475569 !important;
+  }
+
+  .recharts-polar-grid-angle, .recharts-polar-grid-concentric {
+    stroke: #e2e8f0 !important;
+  }
+
+  span, h1, h2, h3, h4, p, td, th {
+    color: #000000 !important;
+  }
+
+  .text-slate-400, .text-slate-500, .text-slate-600 {
+    color: #64748b !important;
+  }
+}
+
+/* ── Light Mode Override System ──────────────── */
+.light-mode {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.light-mode .bg-black {
+  background-color: var(--bg-primary) !important;
+}
+
+.light-mode .text-white {
+  color: var(--text-primary) !important;
+}
+
+.light-mode .text-slate-500,
+.light-mode .text-slate-400 {
+  color: var(--text-secondary) !important;
+}
+
+.light-mode .text-slate-600 {
+  color: var(--text-muted) !important;
+}
+
+.light-mode .bg-white\/\[0\.04\],
+.light-mode .bg-white\/\[0\.02\],
+.light-mode .bg-white\/\[0\.01\] {
+  background-color: var(--bg-secondary) !important;
+}
+
+.light-mode .border-white\/\[0\.06\],
+.light-mode .border-white\/\[0\.08\],
+.light-mode .border-white\/\[0\.04\],
+.light-mode .border-white\/10 {
+  border-color: var(--border-color) !important;
+}
+
+.light-mode .bg-white\/5 {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Nav & header bar background override */
+.light-mode nav {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.light-mode nav span.text-slate-500 {
+  color: var(--text-secondary) !important;
+}
+
+/* Big score card gradient in light mode */
+.light-mode .card-gradient-subtle {
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+/* Light mode recharts tooltip */
+.light-mode .recharts-default-tooltip {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08) !important;
+}
+
+.light-mode .recharts-tooltip-label {
+  color: #0f172a !important;
+}
+
+.light-mode .recharts-polar-grid-angle path,
+.light-mode .recharts-polar-grid-concentric circle {
+  stroke: #e2e8f0 !important;
+}
+
